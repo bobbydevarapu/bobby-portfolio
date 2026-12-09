@@ -199,37 +199,22 @@ function FocusOrbit() {
       <div className="flex flex-col items-center gap-9 py-12 lg:hidden">
         <Portrait />
 
-        <div className="w-full overflow-hidden" aria-label="Focus areas: Backend Engineering, API Development, Cloud Computing, Problem Solving">
-          {[focusAreas.slice(0, 2), focusAreas.slice(2, 4)].map((row, rowIndex) => (
-            <div key={rowIndex} className="focus-marquee-viewport py-2">
+        <div className="focus-marquee-viewport w-full py-3" aria-label="Focus areas">
+          <div className="focus-marquee-track">
+            {focusAreas.map((area) => (
               <div
-                className="focus-marquee-track"
-                style={{ animationDelay: `${rowIndex * -3}s` }}
+                key={area.title}
+                className="flex min-h-[88px] w-[clamp(136px,39vw,176px)] shrink-0
+                           items-center justify-center rounded-3xl border
+                           border-white/20 bg-[#151515] px-3 py-4 text-center
+                           shadow-[0_12px_28px_rgba(0,0,0,0.28)]"
               >
-                {[0, 1].map((copyIndex) => (
-                  <div
-                    key={copyIndex}
-                    aria-hidden={copyIndex === 1 ? true : undefined}
-                    className={`focus-marquee-group ${copyIndex === 1 ? "focus-marquee-copy" : ""}`}
-                  >
-                    {row.map((area) => (
-                      <div
-                        key={area.title}
-                        className="flex min-h-[88px] w-[clamp(128px,39vw,176px)] shrink-0
-                                   items-center justify-center rounded-3xl border
-                                   border-white/20 bg-[#151515] px-3 py-4 text-center
-                                   shadow-[0_12px_28px_rgba(0,0,0,0.28)]"
-                      >
-                        <h3 className="text-[clamp(0.875rem,3.6vw,1.125rem)] font-semibold leading-tight text-white">
-                          {area.title}
-                        </h3>
-                      </div>
-                    ))}
-                  </div>
-                ))}
+                <h3 className="text-[clamp(0.875rem,3.6vw,1.125rem)] font-semibold leading-tight text-white">
+                  {area.title}
+                </h3>
               </div>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
       </div>
     </>
