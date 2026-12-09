@@ -199,22 +199,53 @@ function FocusOrbit() {
       <div className="flex flex-col items-center gap-9 py-12 lg:hidden">
         <Portrait />
 
-        <div className="grid w-full max-w-md grid-cols-2 gap-3 sm:gap-4">
-          {focusAreas.map((area, index) => (
-            <div
-              key={area.title}
-              className="focus-mobile-pill flex min-h-[76px] items-center
-                         justify-center rounded-full border
-                         border-white/20 bg-[#151515]
-                         px-3 py-4 text-center
-                         shadow-[0_12px_28px_rgba(0,0,0,0.28)]"
-              style={{ animationDelay: `${index * -0.85}s` }}
-            >
-              <h3 className="text-[clamp(0.875rem,3.6vw,1.125rem)] font-semibold leading-tight text-white">
-                {area.title}
-              </h3>
-            </div>
-          ))}
+        <div className="grid w-full max-w-md grid-cols-2 gap-x-4 gap-y-6 sm:gap-x-6 sm:gap-y-8">
+          {focusAreas.map((area, index) => {
+            const direction = index % 2 === 0 ? 1 : -1;
+            return (
+              <motion.div
+                key={area.title}
+                initial={reducedMotion ? false : { opacity: 0, y: 35, scale: 0.84 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                viewport={{ once: true, amount: 0.35 }}
+                transition={{ type: "spring", stiffness: 170, damping: 19, delay: index * 0.14 }}
+                className="min-w-0"
+              >
+                <motion.div
+                  className="flex min-h-[82px] items-center justify-center rounded-3xl
+                             border border-white/20 bg-[#151515] px-3 py-4 text-center
+                             shadow-[0_12px_28px_rgba(0,0,0,0.28)] sm:min-h-[94px]"
+                  animate={
+                    reducedMotion
+                      ? undefined
+                      : {
+                          x: [0, direction * 7, 0, -direction * 5, 0],
+                          y: [0, -12, 0, 8, 0],
+                          rotate: [0, direction * 2, 0, -direction * 2, 0],
+                          borderColor: [
+                            "rgba(255,255,255,0.2)",
+                            "rgba(240,90,36,0.65)",
+                            "rgba(255,255,255,0.2)",
+                            "rgba(255,255,255,0.35)",
+                            "rgba(255,255,255,0.2)",
+                          ],
+                        }
+                  }
+                  transition={{
+                    duration: 4.6,
+                    ease: "easeInOut",
+                    repeat: Infinity,
+                    delay: index * 0.45,
+                  }}
+                  whileTap={reducedMotion ? undefined : { scale: 0.96 }}
+                >
+                  <h3 className="text-[clamp(0.875rem,3.6vw,1.125rem)] font-semibold leading-tight text-white">
+                    {area.title}
+                  </h3>
+                </motion.div>
+              </motion.div>
+            );
+          })}
         </div>
       </div>
     </>
