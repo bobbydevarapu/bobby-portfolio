@@ -168,7 +168,7 @@ export function Contact() {
         >
           <a
             href={`mailto:${profile.email}`}
-            className="link-underline min-w-0 whitespace-nowrap text-[clamp(0.75rem,3.6vw,2.25rem)] font-medium"
+            className="link-underline min-w-0 whitespace-nowrap text-[clamp(0.8rem,3.9vw,2.25rem)] font-medium"
           >
             {profile.email}
           </a>
