@@ -164,11 +164,11 @@ export function Contact() {
         <div
           data-reveal=""
           style={delay(300)}
-          className="mt-12 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 border-y border-border py-6"
+          className="mt-12 flex min-w-0 flex-col items-stretch gap-4 border-y border-border py-6 sm:grid sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center"
         >
           <a
             href={`mailto:${profile.email}`}
-            className="link-underline min-w-0 justify-self-start truncate text-[clamp(1.125rem,3.4vw,2.25rem)] font-medium"
+            className="link-underline min-w-0 max-w-full self-start break-all text-[clamp(1rem,4.5vw,2.25rem)] font-medium sm:justify-self-start sm:break-normal"
           >
             {profile.email}
           </a>
@@ -176,14 +176,14 @@ export function Contact() {
             type="button"
             onClick={copyEmail}
             aria-label={copied ? "Email copied" : "Copy email address"}
-            className="inline-flex shrink-0 items-center gap-2 rounded-full border border-border px-4 py-2.5 text-base font-semibold transition-colors duration-300 hover:bg-foreground hover:text-background focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+            className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 self-start rounded-full border border-border px-5 py-2.5 text-base font-semibold transition-colors duration-300 hover:bg-foreground hover:text-background focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
           >
             {copied ? <Check className="size-4" /> : <Copy className="size-4" />}
             <span aria-live="polite">{copied ? "Copied" : "Copy"}</span>
           </button>
         </div>
 
-        <div data-reveal="" style={delay(380)} className="mt-10 flex flex-wrap gap-4">
+        <div data-reveal="" style={delay(380)} className="mt-8 flex flex-wrap gap-3 sm:mt-10 sm:gap-4 max-sm:[&>span>a]:gap-2 max-sm:[&>span>a]:pl-4 max-sm:[&>span>a]:text-base max-sm:[&>span>a>span:last-child]:size-10">
           <CapsuleButton
             href={profile.linkedin}
             label="LinkedIn"
