@@ -199,16 +199,18 @@ function FocusOrbit() {
       <div className="flex flex-col items-center gap-9 py-12 lg:hidden">
         <Portrait />
 
-        <div className="grid w-full grid-cols-2 gap-3 sm:max-w-lg">
-          {focusAreas.map((area) => (
+        <div className="grid w-full max-w-md grid-cols-2 gap-3 sm:gap-4">
+          {focusAreas.map((area, index) => (
             <div
               key={area.title}
-              className="flex min-h-[82px] items-center
-                         justify-center rounded-xl border
-                         border-white/15 bg-[#151515]
-                         px-3 text-center"
+              className="focus-mobile-pill flex min-h-[76px] items-center
+                         justify-center rounded-full border
+                         border-white/20 bg-[#151515]
+                         px-3 py-4 text-center
+                         shadow-[0_12px_28px_rgba(0,0,0,0.28)]"
+              style={{ animationDelay: `${index * -0.85}s` }}
             >
-              <h3 className="text-base font-semibold leading-tight text-white">
+              <h3 className="text-[clamp(0.875rem,3.6vw,1.125rem)] font-semibold leading-tight text-white">
                 {area.title}
               </h3>
             </div>
