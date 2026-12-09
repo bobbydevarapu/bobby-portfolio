@@ -37,11 +37,13 @@ export type Project = {
   repository: string;
   description: string;
   highlights: string[];
+  image: string;
 };
 
 export const projects: Project[] = [
   {
     id: "integrity",
+    image: "/project-images/aia-integrity.png",
     repository: "https://github.com/bobbydevarapu/Analyzer-101",
     title: "Assignment Integrity Analyzer",
     category: "Similarity Analysis",
@@ -58,6 +60,7 @@ export const projects: Project[] = [
   },
   {
     id: "flags",
+    image: "/project-images/feature-flag.png",
     repository: "https://github.com/bobbydevarapu/featureengine",
     title: "Feature Flag Engine",
     category: "Backend Platform",
@@ -74,6 +77,7 @@ export const projects: Project[] = [
   },
   {
     id: "expense",
+    image: "/project-images/expense-processing.png",
     repository: "https://github.com/bobbydevarapu/automated_receipt_processing",
     title: "Automated Expense Processing System",
     category: "AWS · Serverless",
@@ -89,6 +93,7 @@ export const projects: Project[] = [
   },
   {
     id: "stocks",
+    image: "/project-images/stock-analytics.png",
     title: "Real-Time Stock Analytics",
     category: "AWS · Streaming",
     stack: ["Python", "Kinesis", "Lambda", "DynamoDB", "S3", "SNS"],
@@ -104,6 +109,7 @@ export const projects: Project[] = [
   },
   {
     id: "boxdome",
+    image: "/project-images/boxdome.png",
     title: "BoxDome",
     category: "Movie Management",
     stack: ["JavaScript", "Node.js", "Express", "MongoDB"],
