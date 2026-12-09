@@ -7,87 +7,23 @@ import {
   useTransform,
   type MotionValue,
 } from "motion/react";
-import { ArrowUpRight, X, ChartNoAxesCombined, Clapperboard } from "lucide-react";
+import { ArrowUpRight, X } from "lucide-react";
 import { FaGithub } from "react-icons/fa";
 
 import { projects, type Project } from "@/content/portfolio";
 import { CapsuleButton, EASE, Frame, SectionHeading } from "./primitives";
 import { setScrollLocked } from "./smooth-scroll";
 
-function MatrixVisual() {
-  const size = 9;
-  const cells = Array.from({ length: size * size }, (_, index) => {
-    const row = Math.floor(index / size);
-    const col = index % size;
-    if (row === col) return { key: index, flagged: false, level: 1 };
-    const pair = Math.min(row, col) * 7 + Math.max(row, col) * 13;
-    const flagged = pair % 17 === 0;
-    return { key: index, flagged, level: flagged ? 1 : 0.12 + ((pair * 37) % 50) / 100 };
-  });
+function ProjectVisual({ project }: { project: Project }) {
   return (
-    <div className="grid w-[min(62%,340px)] grid-cols-9 gap-1.5 sm:gap-2">
-      {cells.map((cell) => (
-        <span
-          key={cell.key}
-          style={{ opacity: cell.level }}
-          className={`aspect-square rounded-[3px] ${cell.flagged ? "bg-brand" : "bg-foreground"}`}
-        />
-      ))}
-    </div>
-  );
-}
-
-function FlagsVisual() {
-  const rows = [
-    { width: "72%", on: true },
-    { width: "54%", on: false },
-    { width: "64%", on: true },
-  ];
-  return (
-    <div className="w-[min(80%,460px)] space-y-6 rounded-2xl border border-border bg-background/60 p-6 sm:p-8">
-      {rows.map((row, index) => (
-        <div key={index} className="flex items-center justify-between gap-6">
-          <span className="h-2 rounded-full bg-muted-foreground/60" style={{ width: row.width }} />
-          <span
-            className={`flex h-8 w-14 shrink-0 items-center rounded-full p-1 ${row.on ? "justify-end bg-brand" : "justify-start bg-inactive"}`}
-          >
-            <span className="size-6 rounded-full bg-foreground" />
-          </span>
-        </div>
-      ))}
-      <div className="h-1.5 overflow-hidden rounded-full bg-border">
-        <div className="h-full w-1/4 rounded-full bg-brand" />
-      </div>
-    </div>
-  );
-}
-
-function PipelineVisual() {
-  const steps = ["S3", "Textract", "Lambda", "DynamoDB", "SES"];
-  return (
-    <div className="flex max-w-[92%] flex-wrap items-center justify-center gap-y-3">
-      {steps.map((step, index) => (
-        <div key={step} className="flex items-center">
-          {index > 0 ? <span className="h-px w-3 bg-muted-foreground/60 sm:w-8" /> : null}
-          <span
-            className={`rounded-xl border px-3 py-3 text-base font-semibold sm:px-6 sm:py-6 sm:text-2xl ${index === 2 ? "border-brand text-brand" : "border-muted-foreground/50 text-foreground"}`}
-          >
-            {step}
-          </span>
-        </div>
-      ))}
-    </div>
-  );
-}
-
-function ProjectVisual({ id }: { id: Project["id"] }) {
-  if (id === "integrity") return <MatrixVisual />;
-  if (id === "flags") return <FlagsVisual />;
-  if (id === "expense") return <PipelineVisual />;
-  const Icon = id === "stocks" ? ChartNoAxesCombined : Clapperboard;
-  return (
-    <div className="grid size-36 place-items-center rounded-3xl border border-border bg-background/60 text-brand sm:size-48">
-      <Icon className="size-20 sm:size-28" strokeWidth={1} />
+    <div className="flex h-full w-full items-center justify-center overflow-hidden rounded-2xl">
+      <img
+        src={project.image}
+        alt={`${project.title} project preview`}
+        loading="lazy"
+        decoding="async"
+        className="h-full w-full object-contain transition-transform duration-700 ease-out-expo group-hover:scale-[1.025]"
+      />
     </div>
   );
 }
@@ -118,8 +54,8 @@ function ProjectCard({
         style={{ scale, transformOrigin: "50% 0%" }}
         className={`group relative flex h-[clamp(420px,70vh,600px)] cursor-pointer flex-col overflow-hidden rounded-[26px] border border-border ${index % 2 === 1 ? "visual-warm" : "visual-cool"}`}
       >
-        <div className="grid min-h-0 flex-1 place-items-center px-4 pb-4 pt-8 transition-transform duration-700 ease-out-expo group-hover:scale-[1.02]">
-          <ProjectVisual id={project.id} />
+        <div className="grid min-h-0 flex-1 place-items-center overflow-hidden px-4 pb-4 pt-8">
+          <ProjectVisual project={project} />
         </div>
 
         <div className="flex flex-col gap-4 border-t border-border bg-background/70 px-5 py-5 backdrop-blur-md sm:grid sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:px-8 sm:py-6">
