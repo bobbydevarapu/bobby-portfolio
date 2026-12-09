@@ -139,10 +139,10 @@ export const experience: Experience[] = [
     title: "Maincrafts",
     organization: "Maincrafts Technology",
     role: "Java Developer Intern",
-    period: "September 2026 – Present",
+    period: "September 2026 – December 2026",
     points: [
-      "Developed three REST API endpoints using Java and Spring Boot.",
-      "Integrated Spring Data JPA and MySQL for webhook event persistence.",
+      "Developed three REST APIs using Java and Spring Boot for webhook event creation, retrieval, and listing.",
+      "Integrated Spring Data JPA with MySQL to persist and retrieve webhook event records.",
     ],
   },
   {
