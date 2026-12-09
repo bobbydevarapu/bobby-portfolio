@@ -54,7 +54,7 @@ export function Dock() {
   return (
     <nav
       aria-label="Sections"
-      className="fixed bottom-3 left-1/2 z-50 -translate-x-1/2 xl:bottom-auto xl:left-auto xl:right-12 xl:top-1/2 xl:translate-x-0 xl:-translate-y-1/2"
+      className="fixed bottom-[max(12px,env(safe-area-inset-bottom))] left-1/2 z-50 max-w-[calc(100vw-16px)] -translate-x-1/2 xl:bottom-auto xl:left-auto xl:right-12 xl:top-1/2 xl:max-w-none xl:translate-x-0 xl:-translate-y-1/2"
     >
       <ul
         style={{ "--i": activeIndex } as CSSProperties}
