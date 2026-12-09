@@ -42,6 +42,23 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    id: "flags",
+    image: "/project-images/feature-flag.png",
+    repository: "https://github.com/bobbydevarapu/featureengine",
+    title: "Feature Flag Engine",
+    category: "Backend Platform",
+    stack: ["Java", "Spring Boot", "MySQL", "Redis"],
+    period: "January 2026 – February 2026",
+    description:
+      "Java and Spring Boot feature flags with deterministic percentage rollouts, Redis caching, and MySQL persistence.",
+    highlights: [
+      "Runtime feature toggling",
+      "Percentage-based rollout",
+      "Deterministic user hashing",
+      "Redis caching and eviction on flag updates",
+    ],
+  },
+  {
     id: "integrity",
     image: "/project-images/aia-integrity.png",
     repository: "https://github.com/bobbydevarapu/Analyzer-101",
@@ -56,23 +73,6 @@ export const projects: Project[] = [
       "Similarity matrices across 50+ submissions",
       "Flagged-case classification",
       "Submission tracking",
-    ],
-  },
-  {
-    id: "flags",
-    image: "/project-images/feature-flag.png",
-    repository: "https://github.com/bobbydevarapu/featureengine",
-    title: "Feature Flag Engine",
-    category: "Backend Platform",
-    stack: ["Java", "Spring Boot", "MySQL", "Redis"],
-    period: "January 2026 – February 2026",
-    description:
-      "Runtime feature toggling with percentage-based rollout, built on a layered backend architecture.",
-    highlights: [
-      "Runtime feature toggling",
-      "Percentage-based rollout",
-      "Deterministic user hashing",
-      "Layered backend architecture with Redis caching",
     ],
   },
   {
