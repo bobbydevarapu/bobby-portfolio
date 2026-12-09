@@ -12,7 +12,7 @@ export const profile = {
   email: "bobbydevarapu01@gmail.com",
   linkedin: "https://linkedin.com/in/bobbydevarapu",
   github: "https://github.com/bobbydevarapu",
-  resume: "https://drive.google.com/file/d/11_uABfAzBpRh7QLghl3B5BgKca2RV4Lr/view?usp=drivesdk",
+  resume: "https://drive.google.com/file/d/1kff3zW0pW64wRW0ywWY2VaMjszvIOZnN/view?usp=drive_link",
 } as const;
 
 export const sections = [
