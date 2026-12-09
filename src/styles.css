@@ -285,6 +285,37 @@
   }
 }
 
+/* Mobile focus areas: seamless, rightward scrolling rows (no card wobble). */
+.focus-marquee-viewport {
+  overflow: hidden;
+}
+.focus-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: focus-marquee-right 12s linear infinite;
+  will-change: transform;
+}
+.focus-marquee-group {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 12px;
+  padding-right: 12px;
+}
+@keyframes focus-marquee-right {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .focus-marquee-track {
+    animation: none;
+    will-change: auto;
+  }
+  .focus-marquee-copy {
+    display: none;
+  }
+}
+
 /* Certification rows: an orange line draws across the top edge on hover */
 .cert-row::before {
   content: "";
