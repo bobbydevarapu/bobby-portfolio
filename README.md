@@ -1,24 +1,38 @@
-# Portfolio
+# Bobby Devarapu — Portfolio
 
-Implement exactly the screenshot and nothing else
+Personal portfolio of **Bobby Devarapu**, a Software Engineer focused on backend engineering and cloud applications.
 
-This project was built with [Lovable](https://lovable.dev).
+## Tech stack
 
-## Build with Lovable
+React 19 · TypeScript · TanStack Router / Start · Tailwind CSS · Motion · Lenis
 
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/b82ed81a-934c-4aee-84da-d2a4a416255a).
+## Run locally
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
+Requires Node.js and npm.
 
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
-
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
+```bash
+npm install
 npm run dev
 ```
+
+Open the local URL shown in the terminal.
+
+## Build and test
+
+```bash
+npm run build
+npm run test
+```
+
+## Project structure
+
+- `src/content/portfolio.ts` — portfolio text, projects, skills, and experience
+- `src/components/portfolio/` — page sections, navigation, and animations
+- `src/routes/` — app routes and page metadata
+- `src/styles.css` — design tokens, layout, and motion
+- `public/project-images/` — portfolio project images
+
+## Contact
+
+- [GitHub](https://github.com/bobbydevarapu)
+- [LinkedIn](https://linkedin.com/in/bobbydevarapu)
