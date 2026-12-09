@@ -164,11 +164,11 @@ export function Contact() {
         <div
           data-reveal=""
           style={delay(300)}
-          className="mt-12 flex min-w-0 flex-col items-stretch gap-4 border-y border-border py-6 sm:grid sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center"
+          className="mt-12 flex min-w-0 items-center justify-between gap-2 border-y border-border py-6 sm:gap-4"
         >
           <a
             href={`mailto:${profile.email}`}
-            className="link-underline min-w-0 max-w-full self-start break-all text-[clamp(1rem,4.5vw,2.25rem)] font-medium sm:justify-self-start sm:break-normal"
+            className="link-underline min-w-0 whitespace-nowrap text-[clamp(0.75rem,3.6vw,2.25rem)] font-medium"
           >
             {profile.email}
           </a>
@@ -176,10 +176,10 @@ export function Contact() {
             type="button"
             onClick={copyEmail}
             aria-label={copied ? "Email copied" : "Copy email address"}
-            className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 self-start rounded-full border border-border px-5 py-2.5 text-base font-semibold transition-colors duration-300 hover:bg-foreground hover:text-background focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+            className="inline-flex size-9 shrink-0 items-center justify-center gap-2 rounded-full border border-border text-base font-semibold transition-colors duration-300 hover:bg-foreground hover:text-background focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand sm:h-11 sm:w-auto sm:px-5"
           >
             {copied ? <Check className="size-4" /> : <Copy className="size-4" />}
-            <span aria-live="polite">{copied ? "Copied" : "Copy"}</span>
+            <span aria-live="polite" className="sr-only sm:not-sr-only">{copied ? "Copied" : "Copy"}</span>
           </button>
         </div>
 
