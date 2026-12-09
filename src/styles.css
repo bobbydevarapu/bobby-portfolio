@@ -285,6 +285,24 @@
   }
 }
 
+/* Mobile about cards: soft floating motion without changing their grid positions. */
+@keyframes focus-mobile-float {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(-1deg); }
+  50% { transform: translate3d(0, -7px, 0) rotate(1deg); }
+}
+@media (max-width: 1023px) {
+  .focus-mobile-pill {
+    animation: focus-mobile-float 3.4s ease-in-out infinite;
+    will-change: transform;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .focus-mobile-pill {
+    animation: none;
+    will-change: auto;
+  }
+}
+
 /* Certification rows: an orange line draws across the top edge on hover */
 .cert-row::before {
   content: "";
