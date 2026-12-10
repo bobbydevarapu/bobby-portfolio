@@ -49,7 +49,7 @@ export const projects: Project[] = [
     liveDemo: "https://verilens-sx6s.onrender.com",
     title: "Verilens",
     category: "Scam Detection Platform",
-    stack: ["Java 21", "Spring Boot", "React", "TypeScript", "Docker"],
+    stack: ["Java", "Spring Boot", "React", "TypeScript", "Docker"],
     period: "September 2026 – December 2026",
     description:
       "Three-month Maincrafts internship project built with Java 21, Spring Boot and React to analyze suspicious messages and URLs.",
@@ -81,6 +81,7 @@ export const projects: Project[] = [
     id: "integrity",
     image: "/project-images/aia-integrity.png",
     repository: "https://github.com/bobbydevarapu/Analyzer-101",
+    liveDemo: "https://analyzer-101.vercel.app/",
     title: "Assignment Integrity Analyzer",
     category: "Similarity Analysis",
     stack: ["Python", "FastAPI", "MongoDB"],
@@ -134,6 +135,7 @@ export const projects: Project[] = [
     stack: ["JavaScript", "Node.js", "Express", "MongoDB"],
     period: "",
     repository: "https://github.com/bobbydevarapu/boxdome-app",
+    liveDemo: "https://boxdome-app.onrender.com/",
     description: "A movie management app with personal watchlists and user accounts.",
     highlights: [
       "JWT sign-in and registration",
