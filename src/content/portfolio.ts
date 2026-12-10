@@ -44,7 +44,7 @@ export type Project = {
 export const projects: Project[] = [
   {
     id: "verilens",
-    image: "/project-images/verilens.svg",
+    image: "/project-images/verilens.webp",
     repository: "https://github.com/bobbydevarapu/verilens-platform",
     liveDemo: "https://verilens-sx6s.onrender.com",
     title: "Verilens",
