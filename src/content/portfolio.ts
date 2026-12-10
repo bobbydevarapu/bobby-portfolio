@@ -50,9 +50,9 @@ export const projects: Project[] = [
     title: "Verilens",
     category: "Scam Detection Platform",
     stack: ["Java 21", "Spring Boot", "React", "TypeScript", "Docker"],
-    period: "December 2026",
+    period: "September 2026 – December 2026",
     description:
-      "Explainable scam and suspicious URL analysis with Spring Boot REST APIs, rule-based detection and a responsive React interface.",
+      "Three-month Maincrafts internship project built with Java 21, Spring Boot and React to analyze suspicious messages and URLs.",
     highlights: [
       "Eight rule-based scam detection categories",
       "URL analysis, brand impersonation and homoglyph checks",
@@ -160,8 +160,8 @@ export const experience: Experience[] = [
     role: "Java Developer Intern",
     period: "September 2026 – December 2026",
     points: [
-      "Developed three REST APIs using Java and Spring Boot for webhook event creation, retrieval, and listing.",
-      "Integrated Spring Data JPA with MySQL to persist and retrieve webhook event records.",
+      "Developed Spring Boot REST APIs for webhook events using Spring Data JPA and MySQL.",
+      "Built Verilens as an internship project using Java 21, Spring Boot, React and rule-based scam detection.",
     ],
   },
   {
