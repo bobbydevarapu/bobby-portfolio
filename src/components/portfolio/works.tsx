@@ -69,6 +69,19 @@ function ProjectCard({
             </h3>
           </div>
           <div className="flex shrink-0 items-center justify-between gap-3 sm:justify-start sm:gap-2">
+            {project.liveDemo ? (
+              <a
+                href={project.liveDemo}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={(event) => event.stopPropagation()}
+                aria-label={`Live demo: ${project.title}`}
+                className="inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-xl border border-border px-3 text-base font-semibold transition-colors hover:border-brand hover:text-brand focus-visible:outline-2 focus-visible:outline-brand sm:flex-none"
+              >
+                <ArrowUpRight className="size-4" />
+                Live
+              </a>
+            ) : null}
             <a
               href={project.repository}
               target="_blank"
@@ -183,7 +196,8 @@ function ProjectDialog({ project, onClose }: { project: Project; onClose: () => 
             </li>
           ))}
         </ul>
-        <div className="mt-8">
+        <div className="mt-8 flex flex-wrap items-center gap-3">
+          {project.liveDemo ? <CapsuleButton href={project.liveDemo} label="Live Demo" external /> : null}
           <CapsuleButton href={project.repository} label="View on GitHub" external />
         </div>
       </motion.div>
