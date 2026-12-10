@@ -35,6 +35,7 @@ export type Project = {
   stack: string[];
   period: string;
   repository: string;
+  liveDemo?: string;
   description: string;
   highlights: string[];
   image: string;
@@ -45,6 +46,7 @@ export const projects: Project[] = [
     id: "verilens",
     image: "/project-images/verilens.svg",
     repository: "https://github.com/bobbydevarapu/verilens-platform",
+    liveDemo: "https://verilens-sx6s.onrender.com",
     title: "Verilens",
     category: "Scam Detection Platform",
     stack: ["Java 21", "Spring Boot", "React", "TypeScript", "Docker"],
