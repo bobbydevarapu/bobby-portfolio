@@ -29,7 +29,7 @@ export const sections = [
 export type SectionId = (typeof sections)[number]["id"];
 
 export type Project = {
-  id: "integrity" | "flags" | "expense" | "stocks" | "boxdome";
+  id: "verilens" | "integrity" | "flags" | "expense" | "stocks" | "boxdome";
   title: string;
   category: string;
   stack: string[];
@@ -41,6 +41,23 @@ export type Project = {
 };
 
 export const projects: Project[] = [
+  {
+    id: "verilens",
+    image: "/project-images/verilens.svg",
+    repository: "https://github.com/bobbydevarapu/verilens-platform",
+    title: "Verilens",
+    category: "Scam Detection Platform",
+    stack: ["Java 21", "Spring Boot", "React", "TypeScript", "Docker"],
+    period: "December 2026",
+    description:
+      "Explainable scam and suspicious URL analysis with Spring Boot REST APIs, rule-based detection and a responsive React interface.",
+    highlights: [
+      "Eight rule-based scam detection categories",
+      "URL analysis, brand impersonation and homoglyph checks",
+      "Low, medium and high risk classification with supporting evidence",
+      "Safety recommendations and Docker deployment",
+    ],
+  },
   {
     id: "flags",
     image: "/project-images/feature-flag.png",
